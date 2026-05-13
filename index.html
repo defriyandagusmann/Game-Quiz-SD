@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Nabi dan Rasul</title>
+    <!-- Font Google untuk gaya ceria dan ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Latar Belakang Kartun / Dekorasi -->
+    <div class="background-decorations">
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="star star-1">⭐</div>
+        <div class="star star-2">✨</div>
+        <div class="moon">🌙</div>
+    </div>
+
+    <!-- Audio disintesis langsung menggunakan Web Audio API di script.js agar 100% Offline! -->
+    
+    <div id="app">
+        <!-- Tombol kontrol audio di pojok kanan (sekarang pindah ke bawah di CSS) -->
+        <button id="btn-audio" class="audio-toggle" title="Matikan/Nyari Audio">🔊</button>
+
+        <!-- SCREEN 1: HALAMAN AWAL -->
+        <div id="start-screen" class="screen active">
+            <div class="card bounce-in">
+                <div class="icon-large">🕌</div>
+                <h1>Quiz Nabi dan Rasul</h1>
+                <p class="subtitle">Ayo belajar kisah para nabi!</p>
+                <button id="btn-start" class="btn-primary">Mulai Game 🚀</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: INPUT NAMA PEMAIN -->
+        <div id="name-screen" class="screen">
+            <div class="card slide-up">
+                <h2>Siapa namamu? 😊</h2>
+                <input type="text" id="player-name" placeholder="Ketik namamu di sini..." autocomplete="off">
+                <button id="btn-continue" class="btn-primary" disabled>Lanjut ➡️</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: GAMEPLAY QUIZ -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="stats-panel">
+                    <div class="score-box">Skor: <span id="score">0</span></div>
+                    <div class="lives-box" id="lives-container">❤️❤️❤️</div>
+                </div>
+                <!-- TIMER -->
+                <div class="timer-panel">
+                    <span id="timer-text">15s ⏱️</span>
+                    <div class="timer-bar-bg">
+                        <div id="timer-progress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <!-- Progress Bar Soal -->
+                <div class="progress-panel">
+                    <span id="question-counter">Soal 1 / 10</span>
+                    <div class="progress-bar-bg">
+                        <div id="quiz-progress"></div>
+                    </div>
+                </div>
+                
+                <h3 id="question-text">Pertanyaan akan muncul di sini?</h3>
+                
+                <div class="options-container" id="options-container">
+                    <!-- Tombol pilihan ganda akan di-generate oleh JavaScript di sini -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: HALAMAN HASIL (WIN) -->
+        <div id="result-screen" class="screen">
+            <div class="card pop-in">
+                <div class="icon-large">🎊</div>
+                <h2>Alhamdulillah, Selesai!</h2>
+                <div class="result-details">
+                    <p>Nama: <strong id="result-name">Pemain</strong></p>
+                    <p>Skor Total: <strong id="result-score" class="highlight-score">0</strong></p>
+                    <p>Jawaban Benar: <strong id="result-correct">0</strong> dari 10</p>
+                </div>
+                <div class="badge-container">
+                    <p>Peringkatmu:</p>
+                    <div id="result-badge" class="badge">Bintang Islami 🌟</div>
+                </div>
+                <button id="btn-restart" class="btn-primary">Main Lagi 🎮</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: GAME OVER -->
+        <div id="game-over-screen" class="screen">
+            <div class="card pop-in">
+                <div class="icon-large">😢</div>
+                <h2>Yah, Nyawamu Habis!</h2>
+                <p>Jangan menyerah, ayo coba lagi!</p>
+                <div class="result-details">
+                    <p>Skor sementara: <strong id="game-over-score">0</strong></p>
+                </div>
+                <button id="btn-retry" class="btn-primary">Coba Lagi 💪</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

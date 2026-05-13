@@ -1,0 +1,463 @@
+/* style.css - Styling khusus untuk Game Quiz Anak Islami */
+
+:root {
+    /* Palet Warna Cerah Islami */
+    --primary-green: #4ade80; /* Hijau muda yang tenang */
+    --dark-green: #16a34a; /* Hijau lebih gelap untuk teks/batas */
+    --primary-blue: #38bdf8; /* Biru langit */
+    --dark-blue: #0284c7;
+    --soft-yellow: #fde047; /* Kuning lembut */
+    --danger-red: #f87171; /* Merah untuk jawaban salah */
+    --dark-danger: #ef4444;
+    --text-dark: #1e293b; /* Warna teks utama agar mudah dibaca */
+    --text-light: #f8fafc;
+    --bg-color: #e0f2fe; /* Background dasar layar biru langit */
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    /* Gradasi latar belakang hijau dan biru muda ala langit yang tenang */
+    background: linear-gradient(135deg, var(--bg-color) 0%, #bbf7d0 100%);
+    min-height: 100vh;
+    display: flex;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    overflow-y: auto; /* Memungkinkan scroll jika layar laptop kecil */
+    position: relative;
+    padding: 40px 0; /* Jarak aman atas bawah */
+}
+
+h1, h2, h3, .badge, .btn-primary {
+    font-family: 'Baloo 2', cursive; /* Font tebal ramah anak */
+}
+
+/* Dekorasi Background Interaktif (Awan & Bintang) */
+.background-decorations {
+    position: fixed; /* Fixed agar dekorasi tidak tergulung saat di-scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cloud, .star, .moon {
+    position: absolute;
+    opacity: 0.8;
+}
+
+/* Penempatan Ornamen */
+.cloud-1 { top: 10%; left: 10%; font-size: 4rem; animation: float 6s ease-in-out infinite; }
+.cloud-2 { top: 20%; right: 15%; font-size: 3.5rem; animation: float 8s ease-in-out infinite reverse; }
+.star-1 { top: 40%; left: 15%; font-size: 2rem; animation: twinkle 3s infinite; }
+.star-2 { top: 15%; right: 40%; font-size: 1.5rem; animation: twinkle 4s infinite 1s; }
+.moon { top: 5%; right: 5%; font-size: 4.5rem; animation: float 7s ease-in-out infinite; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Wadah Aplikasi Utama */
+#app {
+    margin: auto; /* Menengahkan elemen tapi tetap aman dari terpotong atasnya */
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 600px; /* Ukuran pas di Laptop, Responsive di HP */
+    padding: 20px;
+}
+
+/* Layar Permainan (Screen) */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.screen.active {
+    display: flex; /* Hanya layar yang aktif yang ditampilkan */
+}
+
+/* Gaya Komponen 'Kartu / Kertas' */
+.card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px 30px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08), 0 20px 48px rgba(0,0,0,0.06);
+    text-align: center;
+    border: 4px solid white;
+}
+
+/* TIPOGRAFI / Teks Besar & Terbaca */
+.icon-large {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    font-size: 2.8rem;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2.2rem;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.6rem;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+p.subtitle {
+    font-size: 1.3rem;
+    color: #475569;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+/* Form Input Nama */
+input[type="text"] {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: 3px solid #cbd5e1;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: all 0.3s;
+    text-align: center;
+    color: var(--dark-green);
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.2);
+}
+
+/* Tombol Utama (Besar & Rounded) */
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--dark-blue);
+    transition: all 0.2s;
+    width: 100%;
+    max-width: 300px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background-color: #0ea5e9;
+    box-shadow: 0 8px 0 var(--dark-blue);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--dark-blue);
+}
+
+.btn-primary:disabled {
+    background-color: #94a3b8;
+    box-shadow: 0 6px 0 #64748b;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Tombol Toggle Audio */
+.audio-toggle {
+    position: fixed; /* Ganti ke fixed agar terlepas dari container app */
+    bottom: 20px; /* Pindah ke bawah agar tidak menabrak timer */
+    right: 20px;
+    background: #ffffff;
+    border: 3px solid var(--primary-blue);
+    border-radius: 50px;
+    font-size: 1.5rem;
+    padding: 10px 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--dark-blue);
+    z-index: 100;
+    transition: all 0.2s;
+}
+
+.audio-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--dark-blue);
+}
+
+.audio-toggle:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--dark-blue);
+}
+
+/* Kontainer Pilihan Ganda */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Tombol Pilihan Ganda A B C D */
+.option-btn {
+    background-color: #f1f5f9;
+    border: 3px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px 20px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn strong {
+    color: var(--dark-blue);
+    margin-right: 10px;
+    font-size: 1.4rem;
+}
+
+.option-btn:hover:not(:disabled) {
+    background-color: #e0f2fe;
+    border-color: var(--primary-blue);
+    transform: scale(1.02);
+}
+
+/* Indikator Jawaban Benar */
+.option-btn.correct {
+    background-color: var(--primary-green);
+    border-color: var(--dark-green);
+    color: white;
+    animation: correctFlash 0.5s;
+}
+.option-btn.correct strong { color: white; }
+
+/* Indikator Jawaban Salah */
+.option-btn.wrong {
+    background-color: var(--danger-red);
+    border-color: var(--dark-danger);
+    color: white;
+    animation: shake 0.5s;
+}
+.option-btn.wrong strong { color: white; }
+
+.option-btn:disabled {
+    cursor: default;
+}
+
+/* Header Game (Skor, Nyawa, Timer) */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.stats-panel, .timer-panel {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    border: 3px solid var(--primary-green);
+}
+.timer-panel {
+    border-color: var(--primary-blue);
+    min-width: 130px;
+}
+
+.score-box {
+    color: var(--dark-green);
+    font-size: 1.3rem;
+}
+
+.lives-box {
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+}
+
+#timer-text {
+    color: var(--danger-red);
+    font-size: 1.3rem;
+}
+
+.timer-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#timer-progress {
+    height: 100%;
+    width: 100%;
+    background: var(--danger-red);
+    border-radius: 10px;
+    transition: width 1s linear; /* Animasi timer mulus */
+}
+
+/* Progress Bar Soal */
+.progress-panel {
+    margin-bottom: 25px;
+}
+
+#question-counter {
+    display: block;
+    font-weight: bold;
+    color: #64748b;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 14px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#quiz-progress {
+    height: 100%;
+    width: 0%;
+    background: var(--soft-yellow);
+    border-radius: 10px;
+    transition: width 0.4s ease-out;
+}
+
+/* Halaman Hasil / Result */
+.result-details {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    border: 2px dashed #cbd5e1;
+}
+
+.highlight-score {
+    color: var(--dark-green);
+    font-size: 1.8rem;
+}
+
+.badge-container {
+    margin-bottom: 30px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    background: linear-gradient(45deg, #f59e0b, #fde047);
+    box-shadow: 0 6px 15px rgba(245, 158, 11, 0.4);
+    transform: rotate(-5deg);
+    margin-top: 15px;
+    border: 3px solid white;
+}
+
+/* Efek & Animasi (Kebutuhan: Efek pop saat benar, transisi halus) */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes correctFlash {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Animasi Masuk Screen */
+.bounce-in {
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.slide-up {
+    animation: slideUp 0.6s ease-out;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.pop-in {
+    animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); opacity: 1; }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(60px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Responsivitas HP */
+@media (max-width: 480px) {
+    .card { padding: 30px 20px; }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.4rem; }
+    .option-btn { font-size: 1.1rem; padding: 15px; }
+    .game-header { flex-direction: column; gap: 15px; }
+    .stats-panel, .timer-panel { width: 100%; border-radius: 12px; }
+    .icon-large { font-size: 4rem; }
+}
